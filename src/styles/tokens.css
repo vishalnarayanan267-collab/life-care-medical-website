@@ -1,0 +1,56 @@
+:root {
+  /* Brand Primary — Exact Official Deep Royal Blue (#09335F sampled from logo) */
+  --royal-950: #051b36;
+  --royal-900: #07284b;
+  --royal-800: #09335f;
+  --royal-700: #11457b;
+  --royal-600: #1b5a9d;
+  --royal-100: #e6eef6;
+  --royal-50: #f2f6fb;
+
+  /* Secondary Accent — Exact Official Medical Teal (#17948E sampled from logo) */
+  --teal-800: #0c5c58;
+  --teal-700: #117570;
+  --teal-600: #17948e;
+  --teal-100: #e3f3f2;
+  --teal-50: #f0f8f7;
+
+  /* Supporting Neutrals — White, Cool Grey, Midnight Navy */
+  --navy-950: #051324;
+  --navy-900: #081e38;
+  --navy-800: #0e2c4f;
+  --ink-900: #0f1f36;
+  --ink-700: #33445c;
+  --ink-600: #4a5b73;
+  --ink-500: #607087;
+  --ink-400: #7f8ea3;
+
+  --grey-300: #c3cedc;
+  --grey-200: #dbe2ec;
+  --grey-150: #e6ebf2;
+  --grey-100: #edf1f6;
+  --grey-50: #f5f7fa;
+  --white: #ffffff;
+
+  /* Typography */
+  --font-heading: 'Manrope', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-body: 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+
+  /* Layout Rhythm */
+  --nav-height: 82px;
+  --container-max: 1240px;
+  --gutter: clamp(1.25rem, 4vw, 3.5rem);
+  --section-py: clamp(4.5rem, 7.5vw, 7rem);
+
+  /* Radii & Depth */
+  --radius-xs: 2px;
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --shadow-subtle: 0 1px 2px rgba(11, 28, 54, 0.04), 0 8px 24px rgba(11, 28, 54, 0.04);
+  --shadow-header: 0 1px 0 var(--grey-200), 0 6px 20px rgba(6, 19, 38, 0.04);
+
+  /* Transitions */
+  --ease-standard: cubic-bezier(0.22, 1, 0.36, 1);
+  --t-fast: 180ms var(--ease-standard);
+  --t-med: 300ms var(--ease-standard);
+}
