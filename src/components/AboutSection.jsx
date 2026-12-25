@@ -19,25 +19,26 @@ export default function AboutSection({ onOpenEnquiry }) {
           </div>
           <figcaption className="editorial-figure__caption">
             <strong>Operational discipline</strong>
-            <span>Clear verification and documentation at every stage.</span>
+            <span>Product enquiries and supply coordination.</span>
           </figcaption>
         </figure>
 
         <div className="reveal">
           <p className="eyebrow">About Life Care</p>
           <h2 id="about-heading" className="section-title">
-            Built for healthcare organizations that value consistency.
+            Medical distribution built around clear communication.
           </h2>
 
           <div className="about-body">
             <p className="about-lead">
-              Life Care Medical Agency operates as a focused medical distribution and supply
-              partner, supporting healthcare businesses with dependable day-to-day coordination.
+              Based in Madurai, Life Care Medical Agency supplies medical products to healthcare businesses.
+              Our product lines include disposable medical supplies, surgical instruments, spine and
+              neurosurgical implants, and other medical products.
             </p>
             <p>
-              In healthcare distribution, reliability is established through practical fundamentals:
-              accurate enquiries, candid communication around availability, orderly documentation,
-              and responsive follow-through after every order discussion.
+              We work with healthcare buyers on product enquiries and supply requirements. We aim to keep
+              product discussions clear: understand the requirement, confirm specifications and
+              availability, and communicate the next steps before an order is placed.
             </p>
           </div>
 
@@ -65,7 +66,7 @@ export default function AboutSection({ onOpenEnquiry }) {
                 onOpenEnquiry('General Business', 'Company Introduction');
               }}
             >
-              Request a business introduction
+              Discuss a product requirement
               <ArrowUpRight aria-hidden="true" />
             </a>
           </div>
