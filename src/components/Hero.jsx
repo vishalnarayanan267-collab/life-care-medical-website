@@ -37,7 +37,7 @@ export default function Hero({ onOpenEnquiry }) {
                 onOpenEnquiry('Product Enquiry', '');
               }}
             >
-              Explore Product Lines
+              Send a Product Enquiry
               <ArrowUpRight aria-hidden="true" />
             </a>
             <a href="#partnerships" className="btn btn--ghost-light">
