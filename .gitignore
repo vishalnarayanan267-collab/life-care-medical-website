@@ -1,0 +1,18 @@
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+
+# Local environment and secrets
+.env
+.env.*
+!.env.example
+.firebase/
+.firebaserc
+
+# Logs and local tooling
+*.log
+.DS_Store
+.vscode/
+.idea/
