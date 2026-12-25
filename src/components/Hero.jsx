@@ -19,14 +19,14 @@ export default function Hero({ onOpenEnquiry }) {
       <div className="container hero__content">
         <div className="hero__copy">
           <p className="eyebrow eyebrow--light hero-stagger">
-            Medical Distribution &amp; Supply Agency
+            Medical Distribution · Madurai, Tamil Nadu
           </p>
           <h1 id="hero-heading" className="hero__title hero-stagger">
-            Dependable supply partnerships for modern healthcare.
+            Medical supplies and surgical solutions for healthcare providers.
           </h1>
           <p className="hero__subtitle hero-stagger">
-            Life Care Medical Agency connects healthcare buyers and supply partners through
-            responsive communication, structured coordination, and disciplined commercial support.
+            Life Care Medical Agency supports healthcare procurement with disposable medical supplies,
+            surgical instruments, spine and neurosurgical implants, and other medical products.
           </p>
           <div className="hero__actions hero-stagger">
             <a
@@ -37,7 +37,7 @@ export default function Hero({ onOpenEnquiry }) {
                 onOpenEnquiry('Product Enquiry', '');
               }}
             >
-              Submit a Product Enquiry
+              Explore Product Lines
               <ArrowUpRight aria-hidden="true" />
             </a>
             <a href="#partnerships" className="btn btn--ghost-light">
