@@ -30,9 +30,9 @@ export const NAV_LINKS = [
 ];
 
 export const HERO_PILLARS = [
-  'Medical Product Distribution',
-  'Structured Supply Coordination',
-  'Commercial Agency Partnerships',
+  'Disposable Medical Supplies',
+  'Surgical & Neurosurgical Products',
+  'Hospital & Clinical Supply Enquiries',
 ];
 
 export const PROFILE_ITEMS = [
@@ -45,9 +45,8 @@ export const PROFILE_ITEMS = [
     value: 'Healthcare buyers, institutional procurement teams, and supply principals',
   },
   {
-    label: 'Service Territory',
-    value: 'To be confirmed by agency leadership',
-    isPlaceholder: true,
+    label: 'Business Base',
+    value: 'Madurai, Tamil Nadu',
   },
   {
     label: 'Licensing & Registration',
@@ -89,58 +88,58 @@ export const DISTRIBUTION_STAGES = [
  */
 export const PRODUCT_ENQUIRY_CATEGORIES = [
   {
-    id: 'consumables',
-    code: 'CAT — 01',
-    title: 'Medical Consumables',
-    status: 'Confirm stocked lines',
+    id: 'disposables',
+    code: 'LINE — 01',
+    title: 'Disposable Medical Supplies',
+    status: 'Product enquiry',
     description:
-      'Submit enquiries regarding general single-use and recurring clinical consumables once verified product lists are published.',
-    enquiryTopic: 'Medical Consumables',
+      'Enquiries for disposable medical supplies used across hospitals, clinics, and healthcare facilities. Share the required item and quantity for confirmation.',
+    enquiryTopic: 'Disposable Medical Supplies',
   },
   {
-    id: 'hospital-supplies',
-    code: 'CAT — 02',
-    title: 'Hospital & Clinical Supplies',
-    status: 'Confirm stocked lines',
+    id: 'spine-neuro',
+    code: 'LINE — 02',
+    title: 'Spine & Neurosurgical Implants',
+    status: 'Product enquiry',
     description:
-      'Structured trade enquiry channel for routine ward, clinic, and healthcare facility supply requirements.',
-    enquiryTopic: 'Hospital & Clinical Supplies',
+      'Product enquiries for spine and neurosurgical implant requirements. Availability and product specifications are confirmed directly.',
+    enquiryTopic: 'Spine & Neurosurgical Implants',
   },
   {
-    id: 'diagnostic',
-    code: 'CAT — 03',
-    title: 'Diagnostic & Laboratory Lines',
-    status: 'Confirm stocked lines',
+    id: 'surgical-instruments',
+    code: 'LINE — 03',
+    title: 'Surgical Instruments',
+    status: 'Product enquiry',
     description:
-      'Reach out to confirm availability across diagnostic or laboratory product requirements prior to quotation.',
-    enquiryTopic: 'Diagnostic & Laboratory Lines',
+      'Enquiries for surgical instruments and related medical product requirements from healthcare buyers.',
+    enquiryTopic: 'Surgical Instruments',
   },
   {
-    id: 'agency-lines',
-    code: 'CAT — 04',
-    title: 'Pharmaceutical & Agency Lines',
-    status: 'Confirm representation',
+    id: 'medical-products',
+    code: 'LINE — 04',
+    title: 'Medical Products',
+    status: 'Product enquiry',
     description:
-      'Enquire about authorized agency or pharmaceutical lines handled by Life Care once principal details are confirmed.',
-    enquiryTopic: 'Pharmaceutical & Agency Lines',
+      'For other medical product requirements not listed here, send the product name, specifications, and quantity.',
+    enquiryTopic: 'Other Medical Products',
   },
   {
-    id: 'facility-procurement',
-    code: 'CAT — 05',
-    title: 'Institutional Procurement',
+    id: 'brands',
+    code: 'BRANDS — 05',
+    title: 'Brand & Product Enquiries',
+    status: 'Confirm availability',
+    description:
+      'Ask about products associated with Helmer, Portex, Bio-Rad Medisys, Rivarp, Dolphin Sutures, and Viggo. Specific availability is confirmed per enquiry.',
+    enquiryTopic: 'Brand / Product Availability',
+  },
+  {
+    id: 'institutional',
+    code: 'TRADE — 06',
+    title: 'Institutional Supply Requirements',
     status: 'Enquiry open',
     description:
-      'Dedicated coordination channel for healthcare organizations planning scheduled or multi-line supply discussions.',
-    enquiryTopic: 'Institutional Procurement',
-  },
-  {
-    id: 'general-trade',
-    code: 'CAT — 06',
-    title: 'Specific Product Requests',
-    status: 'Enquiry open',
-    description:
-      'Looking for an unlisted item or evaluating a potential supply source? Share details for a direct response.',
-    enquiryTopic: 'Specific Product Request',
+      'Hospitals, clinics, and healthcare organizations can share recurring or multi-item procurement requirements for direct discussion.',
+    enquiryTopic: 'Institutional Supply Requirement',
   },
 ];
 
