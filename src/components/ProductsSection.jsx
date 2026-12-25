@@ -8,23 +8,22 @@ export default function ProductsSection({ onOpenEnquiry }) {
       <div className="container">
         <div className="split-header reveal">
           <div>
-            <p className="eyebrow">Products &amp; Enquiry Scope</p>
+            <p className="eyebrow">Medical Product Lines</p>
             <h2 id="products-heading" className="section-title">
-              Product enquiries, handled directly.
+              Find the product line you need.
             </h2>
           </div>
           <p className="section-lead">
-            Select an enquiry category below to share your requirement with our team. Every enquiry
-            is reviewed directly for availability and commercial alignment.
+            Explore the product categories handled by Life Care Medical Agency. Send the item name,
+            specifications, and quantity so the team can confirm the relevant details.
           </p>
         </div>
 
         <div className="products-notice reveal" role="note">
           <ClipboardList aria-hidden="true" />
           <p>
-            <strong>Catalogue placeholder:</strong> Specific product lists, stocked SKUs, and
-            represented manufacturer brands are not yet listed publicly and will be added once
-            verified. Use any enquiry link below to ask about current supply availability.
+            <strong>Product information:</strong> These are enquiry categories, not a live stock catalogue. Product specifications and current
+            availability are confirmed individually before an order is accepted.
           </p>
         </div>
 
@@ -44,7 +43,7 @@ export default function ProductsSection({ onOpenEnquiry }) {
                 className="catalogue-cell__action"
                 onClick={() => onOpenEnquiry('Product Enquiry', category.enquiryTopic)}
               >
-                Submit enquiry
+                Enquire about this line
                 <ArrowUpRight aria-hidden="true" />
               </button>
             </article>
@@ -53,8 +52,8 @@ export default function ProductsSection({ onOpenEnquiry }) {
 
         <div className="products-cta-bar reveal">
           <div>
-            <h3>Looking for a specific product or supply requirement?</h3>
-            <p>Share the item description or category and our team will respond once confirmed.</p>
+            <h3>Need a product that is not listed?</h3>
+            <p>Send the product name, specifications, and required quantity for a direct discussion.</p>
           </div>
           <a
             href="#contact"
