@@ -524,13 +524,12 @@ dl {
   z-index: 1;
   background:
     linear-gradient(
-      95deg,
-      rgba(5, 19, 36, 0.94) 0%,
-      rgba(9, 51, 95, 0.86) 40%,
-      rgba(5, 19, 36, 0.44) 72%,
-      rgba(5, 19, 36, 0.18) 100%
+      105deg,
+      rgba(5, 27, 54, 0.96) 0%,
+      rgba(9, 51, 95, 0.88) 48%,
+      rgba(12, 92, 88, 0.54) 100%
     ),
-    linear-gradient(0deg, rgba(5, 19, 36, 0.72) 0%, rgba(5, 19, 36, 0) 36%);
+    linear-gradient(0deg, rgba(5, 19, 36, 0.68) 0%, rgba(5, 19, 36, 0.04) 48%);
 }
 
 .hero__content {
