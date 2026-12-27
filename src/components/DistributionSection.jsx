@@ -1,8 +1,11 @@
 import React from 'react';
-import { Info } from 'lucide-react';
+import { Info, MapPin } from 'lucide-react';
 import { DISTRIBUTION_STAGES } from '../config/site.js';
+import { t } from '../i18n.js';
 
-export default function DistributionSection() {
+const REGIONS = ['Tamil Nadu', 'Kerala', 'Karnataka', 'Andhra Pradesh', 'Telangana'];
+
+export default function DistributionSection({ locale }) {
   return (
     <section
       id="distribution"
@@ -12,15 +15,37 @@ export default function DistributionSection() {
       <div className="container">
         <div className="split-header reveal">
           <div>
-            <p className="eyebrow">Distribution &amp; Operations</p>
+            <p className="eyebrow">{t(locale, 'distribution.eyebrow')}</p>
             <h2 id="distribution-heading" className="section-title">
-              A straightforward process from enquiry to fulfilment.
+              {t(locale, 'distribution.title')}
             </h2>
           </div>
-          <p className="section-lead">
-            We emphasize clear commercial communication and predictable coordination so both
-            healthcare buyers and supply partners know what happens at each step.
-          </p>
+          <p className="section-lead">{t(locale, 'distribution.lead')}</p>
+        </div>
+
+        <div className="coverage-card reveal">
+          <div className="coverage-card__heading">
+            <span className="coverage-card__icon"><MapPin size={18} aria-hidden="true" /></span>
+            <div>
+              <h3>{t(locale, 'distribution.coverageTitle')}</h3>
+              <p>{t(locale, 'distribution.base')}</p>
+            </div>
+          </div>
+          <div className="coverage-states">
+            {REGIONS.map((region, index) => (
+              <span className="coverage-state" key={region}>
+                <span className="coverage-state__number">0{index + 1}</span>
+                {region}
+              </span>
+            ))}
+          </div>
+          <div className="coverage-marquee" aria-hidden="true">
+            <div className="coverage-marquee__track">
+              {[...REGIONS, ...REGIONS].map((region, index) => (
+                <span key={region + index}>{region}<i /></span>
+              ))}
+            </div>
+          </div>
         </div>
 
         <figure className="distribution-banner reveal">
@@ -28,7 +53,7 @@ export default function DistributionSection() {
             <img
               className="distribution-banner__img"
               src="/images/distribution-staging.jpg"
-              alt="Organized medical distribution staging area with wrapped supply pallets ready for dispatch"
+              alt="Organized medical distribution staging area"
               width="1500"
               height="838"
               loading="lazy"
@@ -48,11 +73,7 @@ export default function DistributionSection() {
 
         <div className="note-strip reveal" role="note">
           <Info aria-hidden="true" />
-          <p>
-            <strong>Operational details pending confirmation:</strong> Verified coverage regions,
-            warehouse facilities, handling conditions, and lead-time parameters will be published
-            here once confirmed by Life Care Medical Agency.
-          </p>
+          <p>{t(locale, 'distribution.note')}</p>
         </div>
       </div>
     </section>
