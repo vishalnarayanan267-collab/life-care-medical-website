@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
-import { ArrowUpRight, CheckCircle2 } from 'lucide-react';
+import { ArrowUpRight, CheckCircle2, ShieldAlert } from 'lucide-react';
 import { CONTACT_DETAILS, ENQUIRY_TYPES } from '../config/site.js';
+import { t } from '../i18n.js';
 
 const EMPTY_FORM = {
   fullName: '',
@@ -11,7 +12,7 @@ const EMPTY_FORM = {
   message: '',
 };
 
-export default function ContactSection({ enquiryType, enquiryTopic, onChangeEnquiryType }) {
+export default function ContactSection({ locale, enquiryType, enquiryTopic, onChangeEnquiryType }) {
   const [form, setForm] = useState(EMPTY_FORM);
   const [errors, setErrors] = useState({});
   const [submittedData, setSubmittedData] = useState(null);
@@ -26,9 +27,7 @@ export default function ContactSection({ enquiryType, enquiryTopic, onChangeEnqu
   const handleFieldChange = (event) => {
     const { name, value } = event.target;
     setForm((prev) => ({ ...prev, [name]: value }));
-    if (errors[name]) {
-      setErrors((prev) => ({ ...prev, [name]: '' }));
-    }
+    if (errors[name]) setErrors((prev) => ({ ...prev, [name]: '' }));
   };
 
   const validate = () => {
@@ -55,10 +54,7 @@ export default function ContactSection({ enquiryType, enquiryTopic, onChangeEnqu
     }
 
     setErrors({});
-    setSubmittedData({
-      ...form,
-      enquiryType,
-    });
+    setSubmittedData({ ...form, enquiryType });
   };
 
   const handleReset = () => {
@@ -71,24 +67,17 @@ export default function ContactSection({ enquiryType, enquiryTopic, onChangeEnqu
     <section id="contact" className="section section--grey" aria-labelledby="contact-heading">
       <div className="container contact-grid">
         <div className="reveal">
-          <p className="eyebrow">Contact &amp; Enquiries</p>
+          <p className="eyebrow">{t(locale, 'contact.eyebrow')}</p>
           <h2 id="contact-heading" className="section-title">
-            Start a direct business conversation.
+            {t(locale, 'contact.title')}
           </h2>
-          <p className="contact-intro">
-            Reach out regarding product enquiries, institutional supply discussions, or potential
-            agency and distribution partnerships.
-          </p>
+          <p className="contact-intro">{t(locale, 'contact.lead')}</p>
 
           <dl className="contact-list">
             {CONTACT_DETAILS.map((detail) => (
               <div className="contact-list__row" key={detail.label}>
                 <dt className="contact-list__label">{detail.label}</dt>
-                <dd
-                  className={`contact-list__value${
-                    detail.isPlaceholder ? ' contact-list__value--placeholder' : ''
-                  }`}
-                >
+                <dd className={'contact-list__value' + (detail.isPlaceholder ? ' contact-list__value--placeholder' : '')}>
                   {detail.value}
                 </dd>
               </div>
@@ -96,27 +85,28 @@ export default function ContactSection({ enquiryType, enquiryTopic, onChangeEnqu
           </dl>
 
           <p className="contact-assurance">
-            Verified contact channels will be connected here prior to public launch. No placeholder
-            phone numbers or addresses are published as active details.
+            Verified contact channels will be connected here before public launch. No placeholder phone numbers or addresses are presented as active details.
           </p>
         </div>
 
         <div className="enquiry-card reveal">
-          <h3 className="enquiry-card__title">Business Enquiry Form</h3>
+          <h3 className="enquiry-card__title">Business Enquiry Preview</h3>
           <p className="enquiry-card__subtitle">
-            Share key details so your requirement can be reviewed efficiently.
+            This is a local interface preview only. It is not connected to an inbox or database.
           </p>
+          <div className="preview-warning" role="note">
+            <ShieldAlert aria-hidden="true" />
+            <p>{t(locale, 'contact.previewWarning')}</p>
+          </div>
 
           {submittedData ? (
             <div className="enquiry-success" role="status" aria-live="polite">
               <div className="enquiry-success__head">
                 <CheckCircle2 aria-hidden="true" />
-                <h4>Enquiry preview recorded locally</h4>
+                <h4>Preview completed on this device</h4>
               </div>
               <p>
-                Live form delivery is not yet connected because official contact details are still
-                pending confirmation. Once configured, submissions like this will be routed directly
-                to the Life Care Medical Agency team.
+                Nothing has been sent to Life Care Medical Agency. This preview is held only in the current page session and is cleared when the page is closed or reset.
               </p>
               <div className="enquiry-success__summary">
                 <strong>Type:</strong> {submittedData.enquiryType}
@@ -132,7 +122,7 @@ export default function ContactSection({ enquiryType, enquiryTopic, onChangeEnqu
                 <strong>Reply email:</strong> {submittedData.email}
               </div>
               <button type="button" className="btn btn--outline" onClick={handleReset}>
-                Prepare another enquiry
+                Clear preview
               </button>
             </div>
           ) : (
@@ -144,9 +134,7 @@ export default function ContactSection({ enquiryType, enquiryTopic, onChangeEnqu
                     <button
                       key={type}
                       type="button"
-                      className={`enquiry-type-btn${
-                        enquiryType === type ? ' enquiry-type-btn--active' : ''
-                      }`}
+                      className={'enquiry-type-btn' + (enquiryType === type ? ' enquiry-type-btn--active' : '')}
                       onClick={() => onChangeEnquiryType(type)}
                     >
                       {type}
@@ -157,14 +145,12 @@ export default function ContactSection({ enquiryType, enquiryTopic, onChangeEnqu
 
               <div className="form-row">
                 <div className="form-field">
-                  <label className="form-label" htmlFor="fullName">
-                    Full Name
-                  </label>
+                  <label className="form-label" htmlFor="fullName">Full Name</label>
                   <input
                     id="fullName"
                     name="fullName"
                     type="text"
-                    className={`form-control${errors.fullName ? ' form-control--error' : ''}`}
+                    className={'form-control' + (errors.fullName ? ' form-control--error' : '')}
                     placeholder="Your name"
                     value={form.fullName}
                     onChange={handleFieldChange}
@@ -175,36 +161,30 @@ export default function ContactSection({ enquiryType, enquiryTopic, onChangeEnqu
                 </div>
 
                 <div className="form-field">
-                  <label className="form-label" htmlFor="organization">
-                    Organization
-                  </label>
+                  <label className="form-label" htmlFor="organization">Organization</label>
                   <input
                     id="organization"
                     name="organization"
                     type="text"
-                    className={`form-control${errors.organization ? ' form-control--error' : ''}`}
+                    className={'form-control' + (errors.organization ? ' form-control--error' : '')}
                     placeholder="Hospital, clinic, or company"
                     value={form.organization}
                     onChange={handleFieldChange}
                     autoComplete="organization"
                     required
                   />
-                  {errors.organization && (
-                    <span className="form-error">{errors.organization}</span>
-                  )}
+                  {errors.organization && <span className="form-error">{errors.organization}</span>}
                 </div>
               </div>
 
               <div className="form-row">
                 <div className="form-field">
-                  <label className="form-label" htmlFor="email">
-                    Business Email
-                  </label>
+                  <label className="form-label" htmlFor="email">Business Email</label>
                   <input
                     id="email"
                     name="email"
                     type="email"
-                    className={`form-control${errors.email ? ' form-control--error' : ''}`}
+                    className={'form-control' + (errors.email ? ' form-control--error' : '')}
                     placeholder="name@organization.com"
                     value={form.email}
                     onChange={handleFieldChange}
@@ -215,9 +195,7 @@ export default function ContactSection({ enquiryType, enquiryTopic, onChangeEnqu
                 </div>
 
                 <div className="form-field">
-                  <label className="form-label" htmlFor="phone">
-                    Phone <span>(optional)</span>
-                  </label>
+                  <label className="form-label" htmlFor="phone">Phone <span>(optional)</span></label>
                   <input
                     id="phone"
                     name="phone"
@@ -232,28 +210,24 @@ export default function ContactSection({ enquiryType, enquiryTopic, onChangeEnqu
               </div>
 
               <div className="form-field">
-                <label className="form-label" htmlFor="subject">
-                  Category or Subject <span>(optional)</span>
-                </label>
+                <label className="form-label" htmlFor="subject">Category or Subject <span>(optional)</span></label>
                 <input
                   id="subject"
                   name="subject"
                   type="text"
                   className="form-control"
-                  placeholder="e.g., Product availability, distribution discussion"
+                  placeholder="Product availability or partnership discussion"
                   value={form.subject}
                   onChange={handleFieldChange}
                 />
               </div>
 
               <div className="form-field">
-                <label className="form-label" htmlFor="message">
-                  Requirement Details
-                </label>
+                <label className="form-label" htmlFor="message">Requirement Details</label>
                 <textarea
                   id="message"
                   name="message"
-                  className={`form-control${errors.message ? ' form-control--error' : ''}`}
+                  className={'form-control' + (errors.message ? ' form-control--error' : '')}
                   placeholder="Outline the product enquiry, approximate volumes, or partnership proposal."
                   value={form.message}
                   onChange={handleFieldChange}
@@ -264,11 +238,10 @@ export default function ContactSection({ enquiryType, enquiryTopic, onChangeEnqu
 
               <div className="enquiry-footer">
                 <p className="enquiry-disclaimer">
-                  Preview mode: live email routing will be enabled once official contact channels
-                  are confirmed.
+                  Preview only. Live routing is intentionally disabled until the official contact channel is confirmed.
                 </p>
                 <button type="submit" className="btn btn--primary">
-                  Submit Enquiry
+                  Preview Enquiry
                   <ArrowUpRight aria-hidden="true" />
                 </button>
               </div>
