@@ -1,9 +1,10 @@
 import React, { useEffect, useState } from 'react';
 import { ArrowUpRight, Menu, X } from 'lucide-react';
 import { NAV_LINKS } from '../config/site.js';
+import { LANGUAGES, t } from '../i18n.js';
 import BrandLogo from './BrandLogo.jsx';
 
-export default function Navbar({ onOpenEnquiry }) {
+export default function Navbar({ locale, onLocaleChange, onOpenEnquiry }) {
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const [activeId, setActiveId] = useState('');
@@ -45,17 +46,37 @@ export default function Navbar({ onOpenEnquiry }) {
     };
   }, [menuOpen]);
 
-  const handleLinkClick = () => setMenuOpen(false);
-
   const handleEnquiryClick = (event) => {
     event.preventDefault();
     setMenuOpen(false);
     onOpenEnquiry('Product Enquiry', '');
   };
 
+  const languageControl = (
+    <label className="language-control">
+      <span className="sr-only">Choose website language</span>
+      <select
+        className="language-select"
+        value={locale}
+        onChange={(event) => onLocaleChange(event.target.value)}
+        aria-label="Choose website language"
+      >
+        {LANGUAGES.map((language) => (
+          <option key={language.value} value={language.value}>
+            {language.label}
+          </option>
+        ))}
+      </select>
+    </label>
+  );
+
   return (
     <>
-      <header className={`site-header${scrolled ? ' site-header--scrolled' : ''}`}>
+      <div className="scroll-progress" aria-hidden="true">
+        <span className="scroll-progress__bar" />
+      </div>
+
+      <header className={'site-header' + (scrolled ? ' site-header--scrolled' : '')}>
         <div className="container site-header__inner">
           <BrandLogo variant="header" />
 
@@ -64,20 +85,21 @@ export default function Navbar({ onOpenEnquiry }) {
               <a
                 key={link.id}
                 href={link.href}
-                className={`site-nav__link${activeId === link.id ? ' site-nav__link--active' : ''}`}
+                className={'site-nav__link' + (activeId === link.id ? ' site-nav__link--active' : '')}
               >
-                {link.label}
+                {t(locale, 'nav.' + link.id)}
               </a>
             ))}
           </nav>
 
           <div className="site-header__actions">
+            {languageControl}
             <a
               href="#contact"
               className="btn btn--primary site-header__cta"
               onClick={handleEnquiryClick}
             >
-              Product Enquiry
+              {t(locale, 'nav.enquiry')}
               <ArrowUpRight aria-hidden="true" />
             </a>
 
@@ -108,40 +130,24 @@ export default function Navbar({ onOpenEnquiry }) {
               <a
                 key={link.id}
                 href={link.href}
-                className={`mobile-drawer__link${
-                  activeId === link.id ? ' mobile-drawer__link--active' : ''
-                }`}
-                onClick={handleLinkClick}
+                className={'mobile-drawer__link' + (activeId === link.id ? ' mobile-drawer__link--active' : '')}
+                onClick={() => setMenuOpen(false)}
               >
-                <span>{link.label}</span>
+                <span>{t(locale, 'nav.' + link.id)}</span>
                 <ArrowUpRight size={17} aria-hidden="true" />
               </a>
             ))}
           </nav>
 
           <div className="mobile-drawer__footer">
-            <a
-              href="#contact"
-              className="btn btn--primary"
-              onClick={handleEnquiryClick}
-            >
-              Submit a Product Enquiry
+            <a href="#contact" className="btn btn--primary" onClick={handleEnquiryClick}>
+              {t(locale, 'nav.enquiry')}
               <ArrowUpRight aria-hidden="true" />
             </a>
-            <a
-              href="#contact"
-              className="btn btn--outline"
-              onClick={(event) => {
-                event.preventDefault();
-                setMenuOpen(false);
-                onOpenEnquiry('Business Partnership', 'Distribution / Agency Partnership');
-              }}
-            >
-              Discuss a Business Partnership
-            </a>
+            <p className="mobile-drawer__language-label">Website language</p>
+            {languageControl}
             <p className="mobile-drawer__note">
-              Life Care Medical Agency — structured medical product distribution and commercial
-              supply relationships.
+              Life Care Medical Agency — medical product distribution and supply coordination from Madurai, Tamil Nadu.
             </p>
           </div>
         </div>
