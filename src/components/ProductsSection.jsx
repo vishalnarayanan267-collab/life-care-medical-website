@@ -1,33 +1,28 @@
 import React from 'react';
 import { ArrowUpRight, ClipboardList } from 'lucide-react';
 import { PRODUCT_ENQUIRY_CATEGORIES } from '../config/site.js';
+import { t } from '../i18n.js';
 
-export default function ProductsSection({ onOpenEnquiry }) {
+export default function ProductsSection({ locale, onOpenEnquiry }) {
   return (
-    <section id="products" className="section" aria-labelledby="products-heading">
+    <section id="products" className="section products-section" aria-labelledby="products-heading">
       <div className="container">
         <div className="split-header reveal">
           <div>
-            <p className="eyebrow">Medical Product Lines</p>
+            <p className="eyebrow">{t(locale, 'products.eyebrow')}</p>
             <h2 id="products-heading" className="section-title">
-              Find the product line you need.
+              {t(locale, 'products.title')}
             </h2>
           </div>
-          <p className="section-lead">
-            Explore the product categories handled by Life Care Medical Agency. Send the item name,
-            specifications, and quantity so the team can confirm the relevant details.
-          </p>
+          <p className="section-lead">{t(locale, 'products.lead')}</p>
         </div>
 
         <div className="products-notice reveal" role="note">
           <ClipboardList aria-hidden="true" />
-          <p>
-            <strong>Product information:</strong> These are enquiry categories, not a live stock catalogue. Product specifications and current
-            availability are confirmed individually before an order is accepted.
-          </p>
+          <p><strong>Product information:</strong> {t(locale, 'products.notice')}</p>
         </div>
 
-        <div className="catalogue-grid reveal">
+        <div className="catalogue-grid">
           {PRODUCT_ENQUIRY_CATEGORIES.map((category) => (
             <article className="catalogue-cell" key={category.id}>
               <div>
@@ -43,7 +38,7 @@ export default function ProductsSection({ onOpenEnquiry }) {
                 className="catalogue-cell__action"
                 onClick={() => onOpenEnquiry('Product Enquiry', category.enquiryTopic)}
               >
-                Enquire about this line
+                {t(locale, 'products.cardCta')}
                 <ArrowUpRight aria-hidden="true" />
               </button>
             </article>
@@ -52,8 +47,8 @@ export default function ProductsSection({ onOpenEnquiry }) {
 
         <div className="products-cta-bar reveal">
           <div>
-            <h3>Need a product that is not listed?</h3>
-            <p>Send the product name, specifications, and required quantity for a direct discussion.</p>
+            <h3>{t(locale, 'products.requestTitle')}</h3>
+            <p>{t(locale, 'products.requestBody')}</p>
           </div>
           <a
             href="#contact"
@@ -63,7 +58,7 @@ export default function ProductsSection({ onOpenEnquiry }) {
               onOpenEnquiry('Product Enquiry', 'Specific Product Availability');
             }}
           >
-            Request Availability
+            {t(locale, 'products.requestCta')}
             <ArrowUpRight aria-hidden="true" />
           </a>
         </div>
