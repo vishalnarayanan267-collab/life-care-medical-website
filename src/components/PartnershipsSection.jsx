@@ -1,8 +1,9 @@
 import React from 'react';
 import { ArrowUpRight, Check } from 'lucide-react';
 import { PARTNERSHIP_TRACKS } from '../config/site.js';
+import { t } from '../i18n.js';
 
-export default function PartnershipsSection({ onOpenEnquiry }) {
+export default function PartnershipsSection({ locale, onOpenEnquiry }) {
   return (
     <section
       id="partnerships"
@@ -12,22 +13,18 @@ export default function PartnershipsSection({ onOpenEnquiry }) {
       <div className="container">
         <div className="partnerships-top">
           <div className="reveal">
-            <p className="eyebrow eyebrow--light">Business Partnerships</p>
+            <p className="eyebrow eyebrow--light">{t(locale, 'partnerships.eyebrow')}</p>
             <h2 id="partnerships-heading" className="section-title">
-              Long-term commercial relationships built on clarity.
+              {t(locale, 'partnerships.title')}
             </h2>
-            <p className="partnerships-top__lead">
-              Whether you are sourcing products for a healthcare organization or exploring a
-              distribution and agency relationship for your medical lines, Life Care Medical Agency
-              welcomes direct business dialogue.
-            </p>
+            <p className="partnerships-top__lead">{t(locale, 'partnerships.lead')}</p>
           </div>
 
           <figure className="partnerships-photo partnerships-top__media reveal">
             <img
               className="partnerships-photo__img"
               src="/images/partnerships-meeting.jpg"
-              alt="Two healthcare business professionals discussing a partnership agreement in a bright office"
+              alt="Healthcare business professionals discussing a partnership"
               width="1100"
               height="825"
               loading="lazy"
