@@ -1,10 +1,11 @@
 import React from 'react';
-import { ArrowDown, ArrowUpRight } from 'lucide-react';
+import { ArrowDown, ArrowUpRight, MoveUpRight } from 'lucide-react';
 import { HERO_PILLARS } from '../config/site.js';
+import { t } from '../i18n.js';
 
-export default function Hero({ onOpenEnquiry }) {
+export default function Hero({ locale, onOpenEnquiry }) {
   return (
-    <section id="top" className="hero" aria-labelledby="hero-heading">
+    <section id="top" className="hero hero--immersive" aria-labelledby="hero-heading">
       <div className="hero__media" aria-hidden="true">
         <img
           className="hero__image"
@@ -12,21 +13,24 @@ export default function Hero({ onOpenEnquiry }) {
           alt=""
           width="1600"
           height="893"
+          fetchPriority="high"
         />
         <div className="hero__scrim" />
+        <div className="hero__mesh" />
+        <span className="hero__orb hero__orb--one" />
+        <span className="hero__orb hero__orb--two" />
       </div>
 
       <div className="container hero__content">
         <div className="hero__copy">
           <p className="eyebrow eyebrow--light hero-stagger">
-            Medical Distribution · Madurai, Tamil Nadu
+            {t(locale, 'hero.eyebrow')}
           </p>
           <h1 id="hero-heading" className="hero__title hero-stagger">
-            Medical supplies and surgical solutions for healthcare providers.
+            {t(locale, 'hero.title')}
           </h1>
           <p className="hero__subtitle hero-stagger">
-            Life Care Medical Agency supports healthcare procurement with disposable medical supplies,
-            surgical instruments, spine and neurosurgical implants, and other medical products.
+            {t(locale, 'hero.subtitle')}
           </p>
           <div className="hero__actions hero-stagger">
             <a
@@ -37,13 +41,15 @@ export default function Hero({ onOpenEnquiry }) {
                 onOpenEnquiry('Product Enquiry', '');
               }}
             >
-              Send a Product Enquiry
+              {t(locale, 'hero.productCta')}
               <ArrowUpRight aria-hidden="true" />
             </a>
             <a href="#partnerships" className="btn btn--ghost-light">
-              Business Partnerships
+              {t(locale, 'hero.partnershipCta')}
+              <MoveUpRight aria-hidden="true" />
             </a>
           </div>
+          <div className="hero__signal" aria-hidden="true" />
         </div>
       </div>
 
@@ -55,7 +61,7 @@ export default function Hero({ onOpenEnquiry }) {
             ))}
           </ul>
           <a href="#about" className="hero__scroll">
-            Scroll to overview
+            {t(locale, 'hero.scroll')}
             <ArrowDown size={14} aria-hidden="true" />
           </a>
         </div>
