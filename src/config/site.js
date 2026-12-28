@@ -30,9 +30,9 @@ export const NAV_LINKS = [
 ];
 
 export const HERO_PILLARS = [
-  'Disposable Medical Supplies',
-  'Surgical & Neurosurgical Products',
-  'Hospital & Clinical Supply Enquiries',
+  'Medical Product Enquiries',
+  'Institutional Supply Coordination',
+  'Distribution Partnerships',
 ];
 
 export const PROFILE_ITEMS = [
