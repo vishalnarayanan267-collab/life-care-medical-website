@@ -97,42 +97,6 @@ export const PRODUCT_ENQUIRY_CATEGORIES = [
     enquiryTopic: 'Disposable Medical Supplies',
   },
   {
-    id: 'spine-neuro',
-    code: 'LINE — 02',
-    title: 'Spine & Neurosurgical Implants',
-    status: 'Product enquiry',
-    description:
-      'Product enquiries for spine and neurosurgical implant requirements. Availability and product specifications are confirmed directly.',
-    enquiryTopic: 'Spine & Neurosurgical Implants',
-  },
-  {
-    id: 'surgical-instruments',
-    code: 'LINE — 03',
-    title: 'Surgical Instruments',
-    status: 'Product enquiry',
-    description:
-      'Enquiries for surgical instruments and related medical product requirements from healthcare buyers.',
-    enquiryTopic: 'Surgical Instruments',
-  },
-  {
-    id: 'medical-products',
-    code: 'LINE — 04',
-    title: 'Medical Products',
-    status: 'Product enquiry',
-    description:
-      'For other medical product requirements not listed here, send the product name, specifications, and quantity.',
-    enquiryTopic: 'Other Medical Products',
-  },
-  {
-    id: 'brands',
-    code: 'BRANDS — 05',
-    title: 'Brand & Product Enquiries',
-    status: 'Confirm availability',
-    description:
-      'Ask about products associated with Helmer, Portex, Bio-Rad Medisys, Rivarp, Dolphin Sutures, and Viggo. Specific availability is confirmed per enquiry.',
-    enquiryTopic: 'Brand / Product Availability',
-  },
-  {
     id: 'institutional',
     code: 'TRADE — 06',
     title: 'Institutional Supply Requirements',
