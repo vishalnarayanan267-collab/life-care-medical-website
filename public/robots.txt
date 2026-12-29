@@ -1,2 +1,4 @@
 User-agent: *
 Allow: /
+
+Sitemap: https://life-care-medical-agency.web.app/sitemap.xml
